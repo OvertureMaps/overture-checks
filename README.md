@@ -1,5 +1,7 @@
 # overture-checks
 
+![overture-checks: reusable data checks for Overture themes](docs/assets/hero.svg)
+
 [![Test Python](https://github.com/OvertureMaps/overture-checks/actions/workflows/test_python.yml/badge.svg?branch=main)](https://github.com/OvertureMaps/overture-checks/actions/workflows/test_python.yml)
 [![Lint](https://github.com/OvertureMaps/overture-checks/actions/workflows/lint.yml/badge.svg?branch=main)](https://github.com/OvertureMaps/overture-checks/actions/workflows/lint.yml)
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-4051CC?labelColor=001A39)](.python-version)
@@ -10,12 +12,6 @@
 Code for reusable data quality checks shared across Overture themes.
 
 A monorepo of independently versioned, independently published Python packages. Each directory under [`packages/`](packages) with a `pyproject.toml` and a `tests/` directory is one package.
-
-## Packages
-
-| Package | Description | PyPI |
-| --- | --- | --- |
-| [`overture_checks`](packages/overture_checks) | Shared data quality checks for Overture themes. | [![PyPI](https://img.shields.io/pypi/v/overture-checks?color=4051CC&labelColor=001A39)](https://pypi.org/project/overture-checks/) |
 
 ## What lives here (and what doesn't)
 
@@ -30,18 +26,8 @@ Does not belong here:
 
 ## CI
 
-- PR: [Test Python](.github/workflows/test_python.yml) tests, covers and builds every package that matches the package shape, and [Lint](.github/workflows/lint.yml) runs Ruff formatting and checks across the repository. DCO and PR title checks come from the org-level [Overture PR Checks](https://github.com/OvertureMaps/.github/blob/main/docs/pull-request-checks.md).
+- PR: [Test Python](.github/workflows/test_python.yml) tests, covers and builds every package that matches the package shape, and [Lint](.github/workflows/lint.yml) runs Ruff formatting, `ty` checks and a PEP 561 marker check across every package. DCO and PR title checks come from the org-level [Overture PR Checks](https://github.com/OvertureMaps/.github/blob/main/docs/pull-request-checks.md).
 - Merge to main: [Publish Python Packages](.github/workflows/publish_packages.yml) releases each changed package. PR titles must use Conventional Commits because PRs are squash-merged and the title decides the version bump.
-
-## Local development
-
-Requires [uv](https://docs.astral.sh/uv/) and Python 3.11+.
-
-```sh
-cd packages/overture_checks
-uv sync --extra dev
-uv run pytest
-```
 
 ## Contributing
 

@@ -13,6 +13,7 @@ A package needs, at minimum:
 - `pyproject.toml`: standard `uv`/setuptools project config, plus dynamic versioning and release config (see [Versioning](#versioning) below).
 - `.python-version`: the Python version CI installs for this package.
 - `my_package/`: the importable package.
+- `my_package/py.typed`: marks the package as PEP 561 typed.
 - `tests/`: pytest suite (`testpaths = ["tests"]` in `pyproject.toml`).
 - `README.md`: what it's for, how to use it.
 
@@ -32,6 +33,9 @@ dynamic = ["version"]
 [build-system]
 requires = ["setuptools>=77.0.3", "setuptools_scm>=8.0", "wheel"]
 build-backend = "setuptools.build_meta"
+
+[tool.setuptools.package-data]
+"my_package" = ["py.typed"]
 
 [tool.setuptools_scm]
 root = "../.."
@@ -64,6 +68,7 @@ classifiers = [
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.11",
+    "Typing :: Typed",
 ]
 
 [project.urls]
@@ -114,6 +119,7 @@ Lint and format run from the repository root, where `pyproject.toml` pins the Ru
 ```bash
 uv run ruff format
 uv run ruff check
+uv run ty check --project packages/my_package --config-file ty.toml --python packages/my_package/.venv
 ```
 
 Install the pre-commit hook once per clone if you want formatting caught before you push:
