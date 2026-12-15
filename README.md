@@ -28,7 +28,3 @@ Does not belong here:
 
 - PR: [Test Python](.github/workflows/test_python.yml) tests, covers and builds every package that matches the package shape, and [Lint](.github/workflows/lint.yml) runs Ruff formatting, `ty` checks and a PEP 561 marker check across every package. DCO and PR title checks come from the org-level [Overture PR Checks](https://github.com/OvertureMaps/.github/blob/main/docs/pull-request-checks.md).
 - Merge to main: [Publish Python Packages](.github/workflows/publish_packages.yml) releases each changed package. PR titles must use Conventional Commits because PRs are squash-merged and the title decides the version bump.
-
-## Contributing
-
-See [`CONTRIBUTING.md`](.github/CONTRIBUTING.md) for how to add a package and run tests and lint locally. See [`PACKAGE_VERSIONING.md`](docs/PACKAGE_VERSIONING.md) for how a version bump turns into a PyPI release.
