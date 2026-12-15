@@ -1,44 +1,51 @@
-# Project Title
+# overture-checks
 
-Simple overview of use/purpose.
+[![Test Python](https://github.com/OvertureMaps/overture-checks/actions/workflows/test_python.yml/badge.svg?branch=main)](https://github.com/OvertureMaps/overture-checks/actions/workflows/test_python.yml)
+[![Lint](https://github.com/OvertureMaps/overture-checks/actions/workflows/lint.yml/badge.svg?branch=main)](https://github.com/OvertureMaps/overture-checks/actions/workflows/lint.yml)
+[![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-4051CC?labelColor=001A39)](.python-version)
+[![uv](https://img.shields.io/badge/managed%20with-uv-0EC1BD?labelColor=001A39)](https://docs.astral.sh/uv/)
+[![Ruff](https://img.shields.io/badge/lint-ruff-0EC1BD?labelColor=001A39)](https://docs.astral.sh/ruff/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-05A5AF?labelColor=001A39)](LICENSE)
 
-## Description
+Code for reusable data quality checks shared across Overture themes.
 
-An in-depth paragraph about your project and overview of use.
+A monorepo of independently versioned, independently published Python packages. Each directory under [`packages/`](packages) with a `pyproject.toml` and a `tests/` directory is one package.
 
-## Getting Started
+## Packages
 
-### Dependencies
+| Package | Description | PyPI |
+| --- | --- | --- |
+| [`overture_checks`](packages/overture_checks) | Shared data quality checks for Overture themes. | [![PyPI](https://img.shields.io/pypi/v/overture-checks?color=4051CC&labelColor=001A39)](https://pypi.org/project/overture-checks/) |
 
-* Describe any prerequisites, libraries, OS version, etc., needed before installing program.
-* ex. Windows 10
+## What lives here (and what doesn't)
 
-### Installing
+Libraries for reusable checks that apply across themes and run in data pipelines or local workflows. Each package is published to PyPI and consumed as a pinned version.
 
-* How/where to download your program
-* Any modifications needed to be made to files/folders
+Does not belong here:
 
-## Help
+- DAGs, schedules and cloud topology: those live in the orchestration repos.
+- Theme-specific checks: those live in the theme-specific packages or repos.
+- Infrastructure as code and deployment config.
+- Anything consumed via a git ref. Downstream consumption is published packages only.
 
-Any advise for common problems or issues.
+## CI
+
+- PR: [Test Python](.github/workflows/test_python.yml) tests, covers and builds every package that matches the package shape, and [Lint](.github/workflows/lint.yml) runs Ruff formatting and checks across the repository. DCO and PR title checks come from the org-level [Overture PR Checks](https://github.com/OvertureMaps/.github/blob/main/docs/pull-request-checks.md).
+- Merge to main: [Publish Python Packages](.github/workflows/publish_packages.yml) releases each changed package. PR titles must use Conventional Commits because PRs are squash-merged and the title decides the version bump.
+
+## Local development
+
+Requires [uv](https://docs.astral.sh/uv/) and Python 3.11+.
+
+```sh
+cd packages/overture_checks
+uv sync --extra dev
+uv run pytest
 ```
-command to run if program contains helper info
-```
 
-## Authors
+## Contributing
 
-Contributors names and contact info
-
-ex. Dominique Pizzie
-ex. [@DomPizzie](https://twitter.com/dompizzie)
-
-## Version History
-
-* 0.2
-    * Various bug fixes and optimizations
-    * See [commit change]() or See [release history]()
-* 0.1
-    * Initial Release
+See [`CONTRIBUTING.md`](.github/CONTRIBUTING.md) for how to add a package and run tests and lint locally. See [`PACKAGE_VERSIONING.md`](docs/PACKAGE_VERSIONING.md) for how a version bump turns into a PyPI release.
 
 ## Maintainers
 
